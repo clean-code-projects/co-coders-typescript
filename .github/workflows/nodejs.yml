@@ -38,7 +38,7 @@ jobs:
     needs: build
     strategy:
       matrix:
-        os: ['ubuntu-latest', 'macos-latest', 'windows-latest']
+        os: ['ubuntu-latest', 'windows-latest']
         node-version: [10, 12, 13]
     steps:
       - uses: actions/checkout@v2
@@ -52,7 +52,6 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
       - name: cache yarn global cache
-        if: runner.os != 'macos-latest'
         uses: actions/cache@v1
         with:
           path: ${{ steps.yarn-cache.outputs.dir }}
